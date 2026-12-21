@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Fee Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fef3c7;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #aaa;
+        }
+
+        h1 { color: #b45309; }
+
+        input, select, button {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        input, select { border: 1px solid #ccc; }
+
+        button {
+            background: #d97706;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover { background: #92400e; }
+
+        #result {
+            background: #fffbeb;
+            padding: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Parking Fee Calculator</h1>
+
+    <select id="vehicle">
+        <option value="20">Motorcycle - ₱20/hour</option>
+        <option value="40">Car - ₱40/hour</option>
+        <option value="60">Van - ₱60/hour</option>
+        <option value="100">Truck - ₱100/hour</option>
+    </select>
+
+    <input type="number" id="hours" placeholder="Parking Hours">
+
+    <button onclick="calculateFee()">Calculate Fee</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function calculateFee() {
+    let vehicle = document.getElementById("vehicle");
+    let rate = Number(vehicle.value);
+    let hours = Number(document.getElementById("hours").value);
+
+    if (!Number.isInteger(hours) || hours <= 0) {
+        alert("Please enter valid parking hours!");
+        return;
+    }
+
+    let total = rate * hours;
+
+    document.getElementById("result").innerHTML =
+        "Vehicle: " + vehicle.options[vehicle.selectedIndex].text +
+        "<br>Parking Hours: " + hours +
+        "<br>Rate per Hour: ₱" + rate +
+        "<br>Total Parking Fee: ₱" + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
